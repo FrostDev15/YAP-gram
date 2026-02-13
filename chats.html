@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <link rel="stylesheet" href="style.css"><title>YAP-Gram | Чат</title>
+</head>
+<body style="display:block; padding:0;">
+    <div class="app-container">
+        <aside class="sidebar">
+            <div style="padding: 20px; display: flex; justify-content: space-between; align-items: center;">
+                <h2 style="margin: 0; color: var(--accent);">Чаты</h2>
+            </div>
+            <div style="padding: 10px 20px;">
+                <div class="form-group" style="display: flex; gap: 5px; margin: 0;">
+                    <input type="text" id="searchInput" placeholder="Поиск юзера...">
+                    <button class="btn-main" onclick="searchUser()" style="width: 50px; padding: 0;">🔍</button>
+                </div>
+            </div>
+            <div id="contactsList" style="flex: 1; overflow-y: auto;"></div>
+            <div style="padding: 15px; border-top: 1px solid rgba(255,255,255,0.05);">
+                <a href="settings.html" class="btn-main" style="text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 10px; background: rgba(255,255,255,0.05); color: white;">⚙️ Настройки</a>
+            </div>
+        </aside>
+
+        <main class="chat-window">
+            <header style="padding: 15px; background: rgba(0,0,0,0.3); display: flex; align-items: center; gap: 15px; border-bottom: 1px solid #1a1a1c;">
+                <button onclick="document.body.classList.remove('active-chat')" style="background:none; border:none; color:var(--accent); font-size:24px;">←</button>
+                <div onclick="openProfile()" style="display: flex; align-items: center; gap: 10px; cursor: pointer;">
+                    <div id="chatHeaderAva" class="avatar-circle" style="width: 35px; height: 35px; font-size: 0.9rem;">?</div>
+                    <div>
+                        <div id="chatHeaderName" style="font-weight: 700;">Чат</div>
+                        <div id="chatHeaderStatus" style="font-size: 11px; color: var(--text-dim);">информация</div>
+                    </div>
+                </div>
+            </header>
+            <div class="msg-container" id="chatBox"></div>
+            <div style="padding: 15px; display: flex; gap: 10px; background: rgba(0,0,0,0.2);">
+                <input type="text" id="msgInput" placeholder="Сообщение..." style="flex: 1; background: #161618; border: 1px solid #252525; padding: 12px; border-radius: 12px; color: white;" onkeypress="if(event.key==='Enter') window.sendMessage()">
+                <button class="btn-main" onclick="sendMessage()" style="width: 55px;">➤</button>
+            </div>
+        </main>
+    </div>
+
+    <div id="overlay" onclick="closeProfile()" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); backdrop-filter: blur(8px); z-index: 99;"></div>
+    <div id="profileModal" class="glass-card" style="display: none; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 100; text-align: center; width: 320px;">
+        <div id="profAvaCircle" class="avatar-circle" style="width: 80px; height: 80px; margin: 0 auto 15px; font-size: 2rem;">?</div>
+        <h2 id="profName">Имя</h2>
+        <div style="text-align: left; margin-top: 20px;">
+            <p><b>Юзер:</b> <span id="profUser"></span></p>
+            <p><b>Днюха:</b> <span id="profBirth"></span></p>
+        </div>
+        <button class="btn-main" onclick="closeProfile()" style="margin-top: 20px;">Закрыть</button>
+    </div>
+    <script type="module" src="app.js"></script>
+</body>
+</html>

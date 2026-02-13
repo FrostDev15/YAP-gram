@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <link rel="stylesheet" href="style.css"><title>YAP-Gram | Настройки</title>
+</head>
+<body>
+    <div class="glass-card">
+        <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 30px;">
+            <a href="chats.html" style="color: var(--accent); text-decoration: none; font-size: 24px; font-weight: bold;">←</a>
+            <h2 style="margin: 0; letter-spacing: -1px;">Настройки</h2>
+        </div>
+
+        <div class="form-group"><label>Имя в сети</label><input type="text" id="setDName"></div>
+        <div class="form-group"><label>Ваш @username</label><input type="text" id="setUName"></div>
+        
+        <div style="margin: 25px 0; border-top: 1px solid rgba(255,255,255,0.05); padding-top: 20px;">
+            <label style="color: var(--accent); font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 2px; display: block; margin-bottom: 20px;">Приватность</label>
+            
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                <span style="font-size: 14px;">Скрыть день рождения</span>
+                <label class="switch"><input type="checkbox" id="setHideBirth"><span class="slider"></span></label>
+            </div>
+
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <span style="font-size: 14px;">Скрыть мой юзернейм</span>
+                <label class="switch"><input type="checkbox" id="setHideUser"><span class="slider"></span></label>
+            </div>
+        </div>
+
+        <button class="btn-main" onclick="saveSettings()">Сохранить</button>
+        <button onclick="logout()" style="margin-top: 15px; background: none; border: 1px solid #ff4444; color: #ff4444; width: 100%; padding: 12px; border-radius: 12px; cursor: pointer; font-weight: 700;">Выход</button>
+    </div>
+    <script type="module" src="app.js"></script>
+</body>
+</html>
